@@ -1,0 +1,49 @@
+name: pages
+# Один workflow: скачать картинки с Wikimedia Commons (tools/fetch_images.py), закоммитить их и выложить сайт на GitHub Pages.
+# В настройках репозитория: Settings → Pages → Source: GitHub Actions.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install pillow
+      - run: python tools/fetch_images.py
+      - name: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898300+github-actions[bot]@users.noreply.github.com"
+          git add img/w data.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Картинки: скачаны с Wikimedia Commons"
+          git pull --rebase origin main && git push
+  deploy:
+    needs: images
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: site
+        run: |
+          mkdir _site
+          cp -r index.html app.js style.css theme.js data.json .nojekyll img _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: _site }
+      - id: deployment
+        uses: actions/deploy-pages@v4

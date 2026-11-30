@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Дневник «Гроздья гнева»</title>
+<meta name="description" content="Читательский спутник к роману Стейнбека «Гроздья гнева»: главы, цитаты, контекст, смыслы, герои и сюжет — без спойлеров.">
+<meta name="theme-color" content="#f5f5f5">
+<script>(function(){var m='light';try{m=localStorage.getItem('eoe-theme-mode')||'light';}catch(e){}if(m!=='auto')document.documentElement.setAttribute('data-theme',m);})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,500&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="top-row"><p class="eyebrow">Дневник чтения · Стейнбек, 1939</p><button class="theme-btn" id="theme-btn" type="button" aria-label="Тема оформления"></button></div>
+    <div class="brand">
+      <h1>Гроздья <em>гнева</em></h1>
+      <button class="where-pill" id="where-pill" type="button"></button>
+    </div>
+    <div class="progress"><div class="bar"><i id="bar"></i></div><button type="button" class="pct-btn" id="pct-btn" aria-expanded="false" aria-controls="readpos"><span id="pct"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="readpos" id="readpos" hidden><label for="read-sel">Я прочитал(а) до главы</label><select id="read-sel"></select><p class="hint" id="read-note"></p></div></div>
+  </div>
+</header>
+
+<nav class="tabbar" aria-label="Разделы">
+  <div class="in">
+    <a href="#chapter" data-tab="chapter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5C4.7 20 4 19.3 4 18.5z"/><path d="M13 4h5.5c.8 0 1.5.7 1.5 1.5v13c0 .8-.7 1.5-1.5 1.5H13z"/></svg>Глава</a>
+    <a href="#quotes" data-tab="quotes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h4v4c0 3-1.5 5-4 6"/><path d="M14 7h4v4c0 3-1.5 5-4 6"/></svg>Цитаты</a>
+    <a href="#meanings" data-tab="meanings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Смыслы</a>
+    <a href="#people" data-tab="people"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 13.2c2.8.4 5 2.8 5 5.8"/></svg>Герои</a>
+    <a href="#story" data-tab="story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/></svg>Сюжет</a>
+    <a href="#journal" data-tab="journal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h10.5c.8 0 1.5.7 1.5 1.5v15l-3-2-3 2-3-2-3 2V5c0-.8.7-1.5 1.5-1.5z"/><path d="M9 8h6M9 11.5h6"/></svg>Дневник</a>
+    <a href="#world" data-tab="world"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5M12 3.5C9.5 6.1 8.4 8.9 8.4 12s1.1 5.9 3.6 8.5"/></svg>Мир</a>
+  </div>
+</nav>
+
+<main>
+  <!-- ГЛАВА -->
+  <section class="view" id="v-chapter" data-view="chapter">
+    <div class="wrap">
+      <div class="chpick">
+        <button type="button" class="cp-step" id="cp-prev" aria-label="Предыдущая глава">←</button>
+        <button type="button" class="cp-main" id="cp-open" aria-expanded="false" aria-controls="cp-grid"><span id="cp-label"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <button type="button" class="cp-step" id="cp-next" aria-label="Следующая глава">→</button>
+        <div class="cp-grid" id="cp-grid" hidden></div>
+      </div>
+      <div class="ch-head">
+        <p class="eyebrow" id="ch-eyebrow"></p>
+        <h2 id="ch-title"></h2>
+      </div>
+      <div class="block"><ul class="summary" id="ch-summary"></ul><p class="boundary" id="ch-boundary" hidden></p></div>
+      <div class="block" id="ch-p-block"><header><h3>Герои главы</h3></header><div class="pchips" id="ch-people"></div></div>
+      <div class="block" id="ch-ctx-block"><header><h3>Контекст</h3><p class="lead">История и реалии главы. <span class="kind fact">Факт</span> отдельно от <span class="kind reading">Трактовки</span>.</p></header><div class="card"><ul class="ctx-list" id="ch-ctx"></ul></div></div>
+      <div class="block" id="ch-q-block"><header><h3>Цитаты главы</h3></header><div class="quotes" id="ch-quotes"></div></div>
+      <div class="block" id="ch-m-block"><header><h3>Смыслы в этой главе</h3></header><div class="mean" id="ch-mean"></div></div>
+      <div class="block" id="ch-w-block"><header><h3>Мир вокруг главы</h3></header><div class="map-hints" id="ch-maps"></div><div class="wlist" id="ch-world"></div><a class="more-link" href="#world">Вся эпоха →</a></div>
+      <div class="block" id="ch-j-block"><header><h3>За кулисами</h3><p class="lead">Как Стейнбек писал эту главу: по его рабочему дневнику 1938 года.</p></header><div class="jlist" id="ch-journal"></div><a class="more-link" href="#journal">Весь дневник романа →</a></div>
+      <div class="ch-nav"><button type="button" id="ch-prev">← Предыдущая</button><button type="button" id="ch-next">Следующая →</button></div>
+    </div>
+  </section>
+
+  <!-- ЦИТАТЫ -->
+  <section class="view" id="v-quotes" data-view="quotes" hidden>
+    <div class="wrap">
+      <div class="block">
+        <header><h2>Цитаты</h2><p class="lead">Подборка Claude (пунктирная линия); мои хайлайты будут со сплошной. Под каждой — контекст и комментарий.</p></header>
+        <div class="chips" id="q-chips" role="group" aria-label="Темы"></div>
+        <div class="quotes" id="qlist"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- СМЫСЛЫ -->
+  <section class="view" id="v-meanings" data-view="meanings" hidden>
+    <div class="wrap">
+      <div class="block fin" id="fin-block" hidden>
+        <header><p class="eyebrow">Итог чтения</p><h2 id="fin-title"></h2><p class="lead" id="fin-lead"></p></header>
+        <ul class="tagcloud" id="fin-cloud" aria-label="Слова о книге"></ul>
+      </div>
+      <div class="block">
+        <header><h2>Карта идей</h2><p class="lead" id="idea-lead"></p></header>
+        <div class="idea-wrap">
+          <div class="idea-bar"><button type="button" class="chip" id="idea-play" aria-pressed="false">▶ Как росла карта</button><label class="idea-rng"><input type="range" id="idea-ch" aria-label="Карта к главе"><output id="idea-chv"></output></label></div>
+          <svg id="idea-svg" viewBox="0 0 400 400" role="img" aria-label="Граф мотивов романа"></svg>
+          <div class="legend idea-legend"><span class="lg-l">усиливают</span><span class="lg-t">спорят</span><span class="lg-s">размер — как часто</span></div>
+        </div>
+        <div id="idea-detail" aria-live="polite"></div>
+        <div class="idea-chips" id="idea-chips" role="group" aria-label="Все мотивы"></div>
+      </div>
+      <div class="block">
+        <header><h2>Смыслы</h2><p class="lead">Символы и мотивы с привязкой к тексту. У каждого несколько прочтений, правильного нет.</p></header>
+        <div class="mean" id="mean"></div>
+      </div>
+      <div class="block">
+        <header><h3>Спор критиков</h3><p class="lead">Условные голоса, не реальные критики. Для разогрева клуба.</p></header>
+        <div class="quotes" id="deb"></div>
+      </div>
+      <div class="block">
+        <header><h3>Вопросы для клуба</h3></header>
+        <ol class="qs" id="qs"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ГЕРОИ -->
+  <section class="view" id="v-people" data-view="people" hidden>
+    <div class="wrap">
+      <div class="block">
+        <header><h2>Главные герои</h2><p class="lead">Подробная справка о каждом: события по главам, связи, цитаты. Только до прочитанного места.</p></header>
+        <div id="prof-grid"></div>
+      </div>
+      <div class="block">
+        <header><h2>Кто есть кто</h2><p class="lead">Все персонажи, включая безымянные голоса интерлюдий. Подчёркнутое имя открывает справку.</p></header>
+        <div class="chips" id="cast-jump" role="group" aria-label="Семьи"></div>
+        <input class="search" id="cast-q" type="search" placeholder="Найти персонажа" aria-label="Найти персонажа" autocomplete="off">
+        <div id="cast-list" style="display:flex;flex-direction:column;gap:16px"></div>
+      </div>
+      <div class="block" id="fam-block">
+        <header><h3>Семья Джоудов</h3><p class="lead">Только то, что названо в тексте. Пунктир — человек есть, но имени нет.</p></header>
+        <div class="families">
+        <article class="fam" aria-label="Джоуды">
+          <h3>Джоуды <small>арендаторы, Оклахома</small></h3>
+          <div class="gen">
+            <div class="couple">
+              <div class="p joad"><strong>Дед</strong><span>помнит, что земля хорошо родила только первые пять лет</span></div>
+              <span class="eq">⚭</span>
+              <div class="p joad"><strong>Бабка</strong><span>на молениях «никакого сладу»; потеряла очки, прислала Тому рождественскую открытку</span></div>
+            </div>
+          </div>
+          <div class="gen">
+            <div class="couple">
+              <div class="p joad"><strong>Старый Том Джоуд</strong><span>отец; «богохульник, а всё-таки молодчина»; писем не пишет; с дедом и Ноем «увёл» полдома</span></div>
+              <span class="eq">⚭</span>
+              <div class="p joad unk"><strong>Мать</strong><span>прислала открытку; проповедник Кэйси был ей «больше всех по душе»</span></div>
+            </div>
+            <div class="p joad"><strong>Дядя Джон</strong><span>дядя Тома; выменял у отца свинью на шесть мотков проволоки и ел её в одиночку</span></div>
+          </div>
+          <div class="gen">
+            <p class="marr">дети</p>
+            <div class="couple">
+              <div class="p joad"><strong>Том</strong><span>вышел из Мак-Алестера после 4 лет из 7, идёт домой; несёт черепаху «братишке»</span></div>
+              <div class="p joad"><strong>Ной</strong><span>брат Тома; таскал с отцом и дедом половину дома</span></div>
+              <div class="p joad unk"><strong>«Братишка»</strong><span>младший брат; имени в гл. 1–5 нет</span></div>
+            </div>
+          </div>
+          <p class="fam-note">Конец гл. 4: дом Джоудов с холма выглядит пустым. Что случилось, текст пока не сказал.</p>
+        </article>
+        </div>
+      <p class="bridge"><b>Две ткани романа.</b> Главы 1, 3, 5 — общие «интерлюдии» без имён: пыль, черепаха, банк и трактор. Главы 2 и 4 — история Тома Джоуда. На сетке глав интерлюдии выделены курсивом.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- СЮЖЕТ -->
+  <section class="view" id="v-story" data-view="story" hidden>
+    <div class="wrap">
+      <div class="block">
+        <header><h2>Сюжетные линии</h2><p class="lead">Карта: в каких главах идёт каждая линия. Клетка открывает главу, название — описание линии.</p></header>
+        <div class="swim" id="swim-lines"></div>
+      </div>
+      <div class="block">
+        <header><h3>Где каждая линия остановилась</h3></header>
+        <div class="quotes" id="lines"></div>
+      </div>
+      <div class="block">
+        <header><h3>Кто в какой главе</h3><p class="lead">Главные герои по главам. Имя открывает справку.</p></header>
+        <div class="swim" id="swim-people"></div>
+      </div>
+      <div class="block">
+        <header><h3>Две шкалы: история и роман</h3><p class="lead">Слева реальные события эпохи (подробнее во вкладке «Мир»), справа — события романа. Шкалы независимы, их связывают только годы.</p></header>
+        <div class="dual" id="dual"></div>
+      </div>
+      <div class="block">
+        <header><h3>Хронология</h3><p class="lead">Даты из текста; расчётные годы помечены.</p></header>
+        <div class="legend"><span style="--c:var(--valley)">Земля и пыль</span><span style="--c:var(--poppy)">Джоуды</span><span style="--c:var(--lupine)">Встречные</span><span style="--c:var(--muted)">Банк и трактор</span></div>
+        <ol class="tl" id="tl"></ol>
+      </div>
+      <div class="block">
+        <header><h3>Журнал чтения</h3></header>
+        <div class="scroll"><table class="plain"><thead><tr><th>Дата</th><th>Где</th><th>Что добавлено</th></tr></thead><tbody id="logrows"></tbody></table></div>
+      </div>
+    </div>
+  </section>
+  <!-- ДНЕВНИК РОМАНА -->
+  <section class="view" id="v-journal" data-view="journal" hidden>
+    <div class="wrap">
+      <div class="block"><header><h2>Дневник романа</h2><p class="lead" id="j-lead"></p></header></div>
+      <div class="jlist" id="j-list"></div>
+    </div>
+  </section>
+  <!-- ГЕРОЙ -->
+  <section class="view" id="v-person" data-view="person" hidden>
+    <div class="wrap" id="person"></div>
+  </section>
+  <!-- МИР -->
+  <section class="view" id="v-world" data-view="world" hidden>
+    <div class="wrap">
+      <div class="block">
+        <header><h2>Мир романа</h2><p class="lead">Эпоха, место и автор. Выбери раздел; нажми на строку, чтобы раскрыть. Сюжет дальше прочитанного здесь не продолжается.</p></header>
+        <div class="chips" id="w-chips" role="toolbar" aria-label="Разделы мира"></div>
+      </div>
+      <div id="w-sections"></div>
+    </div>
+  </section>
+</main>
+<footer class="foot"><div class="wrap"><a href="https://samvelkoch.github.io/eastofeden/method.html">Как это сделано? Как сделать такое же для другой книги?</a></div></footer>
+
+<script src="theme.js?v=1"></script>
+<script src="app.js?v=1" defer></script>
+</body>
+</html>
