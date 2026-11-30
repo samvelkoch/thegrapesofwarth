@@ -24,11 +24,13 @@
 - `chapters` — `n`, `kind` (`inter` — интерлюдия, `joad` — глава о Джоудах), `title`, `summary`.
 - `quotes` — `ch`, `themes`, `text` (дословно), `context`, `comment`, `ord` (позиция в тексте).
 - `context`, `meanings`, `cast`, `profiles`, `storylines`, `timeline`, `history`, `world`, `maps`, `ideas`, `debates`, `questions`, `journal`, `log`.
-- Картинки: `world[].items[].img = {file?, q, cap, credit}`. Если `file` не задан или не скачался, скрипт ищет на Commons по `q` и берёт первый файл со свободной лицензией. Проверяйте лог workflow.
+- Картинки: `world[].items[].img = {url? | file?, q, cap, credit}`. Если ни `url`, ни `file` не заданы или файл не скачался, скрипт ищет на Commons по `q` и берёт самый релевантный результат ≥ 600 px. Проверяйте картинки глазами и вписывайте лучший `file`/`url`.
 
 ## Деплой
 
-`.github/workflows/pages.yml`: на каждый push в `main` качает картинки, коммитит их и выкладывает сайт на GitHub Pages. В настройках репозитория: **Settings → Pages → Source: GitHub Actions**.
+Как в «Эдеме»: GitHub Pages → **Deploy from a branch → `main` / (root)**. Сайт — статические файлы, сборки нет.
+
+Картинки лежат в репозитории (`img/w` — ч/б превью, `img/w/full` — для просмотра). Их качает `.github/workflows/images.yml` (`tools/fetch_images.py`) при каждом изменении `data.json` в `main` или в ветке `site-*` и коммитит в ту же ветку. Принцип: **качество важнее лицензии** (проект личный). Источник: `img.url` (любой сайт), `img.file` (Commons) или поиск по `img.q`; кандидаты поиска печатаются в лог.
 
 Локально: `python3 -m http.server` и http://localhost:8000.
 
