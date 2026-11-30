@@ -1,7 +1,7 @@
 """Скачивает картинки из data.json (world[].items[].img.file) с Wikimedia Commons в img/w/,
 делает ч/б превью ≤800px (img.src) и цветную/как есть версию ≤1600px для просмотра (img.full). Запускается в GitHub Actions (.github/workflows/images.yml).
 Источник: `url` (любой сайт) или `file` (Wikimedia Commons). Если нет ни того ни другого или файл не скачался, а есть `q`,
-ищем на Commons по `q` и берём первый крупный результат. Принцип проекта: качество важнее лицензии."""
+ищем на Commons по `q` и берём самый релевантный результат ≥ 600 px. Принцип проекта: качество важнее лицензии."""
 import hashlib, io, json, sys, time, urllib.parse, urllib.request
 from pathlib import Path
 from PIL import Image, ImageOps
@@ -57,7 +57,7 @@ def info(names: list[str]) -> dict:
 
 def resolve(im: dict) -> bool:
     """Подбирает im['file'] по im['q']. Принцип проекта: качество важнее лицензии.
-    Берём первый результат поиска с длинной стороной ≥ 1200 px (иначе самый крупный). Кандидатов печатаем в лог,
+    Берём самый релевантный результат с длинной стороной ≥ 600 px (иначе самый крупный). Кандидатов печатаем в лог,
     чтобы потом вписать лучший в data.json как img.file."""
     if not im.get('q'):
         return False
@@ -69,8 +69,8 @@ def resolve(im: dict) -> bool:
         print('CAND', repr(im['q']))
         for n in names:
             print('     ', meta.get(n, (0, 0, '?')), n)
-        big = [n for n in names if max(meta.get(n, (0, 0))[:2]) >= 1200]
-        name = big[0] if big else max(names, key=lambda n: max(meta.get(n, (0, 0))[:2]))
+        ok = [n for n in names if max(meta.get(n, (0, 0))[:2]) >= 600]
+        name = ok[0] if ok else max(names, key=lambda n: max(meta.get(n, (0, 0))[:2]))
         im['file'], im['license'] = name, meta.get(name, (0, 0, '?'))[2]
         print('FOUND', '->', name, im['license'])
         return True
@@ -134,6 +134,11 @@ def main() -> int:
             src = 'img/w/' + slug
             if im.get('src') != src:
                 im['src'] = src; changed = True
+    # лишние файлы (картинку заменили) удаляем
+    used = {Path(im[k]).name for sec in d.get('world', []) for it in sec['items'] for im in [it.get('img') or {}] for k in ('src', 'full') if im.get(k)}
+    for f in list(OUT.glob('*.jpg')) + list((OUT / 'full').glob('*.jpg')):
+        if f.name not in used:
+            print('DEL ', f); f.unlink()
     if changed:
         DATA.write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print('failed:', failed)

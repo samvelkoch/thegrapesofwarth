@@ -24,7 +24,7 @@
 - `chapters` — `n`, `kind` (`inter` — интерлюдия, `joad` — глава о Джоудах), `title`, `summary`.
 - `quotes` — `ch`, `themes`, `text` (дословно), `context`, `comment`, `ord` (позиция в тексте).
 - `context`, `meanings`, `cast`, `profiles`, `storylines`, `timeline`, `history`, `world`, `maps`, `ideas`, `debates`, `questions`, `journal`, `log`.
-- Картинки: `world[].items[].img = {url? | file?, q, cap, credit}`. Если ни `url`, ни `file` не заданы или файл не скачался, скрипт ищет на Commons по `q` и берёт первый крупный (≥1200 px) результат. Проверяйте картинки глазами и вписывайте лучший `file`/`url`.
+- Картинки: `world[].items[].img = {url? | file?, q, cap, credit}`. Если ни `url`, ни `file` не заданы или файл не скачался, скрипт ищет на Commons по `q` и берёт самый релевантный результат ≥ 600 px. Проверяйте картинки глазами и вписывайте лучший `file`/`url`.
 
 ## Деплой
 
