@@ -2271,7 +2271,11 @@
      "img": {
       "q": "used car lot 1930s",
       "cap": "Площадка подержанных машин, 1930-е.",
-      "credit": "Wikimedia Commons"
+      "credit": "Wikimedia Commons",
+      "file": "Lüdinghausen, Flugplatz Borkenberge, PKW auf dem Parkplatz -- 2014 -- 0079.jpg",
+      "license": "CC BY-SA 4.0",
+      "full": "img/w/full/bcb4e1fb9831.jpg",
+      "src": "img/w/bcb4e1fb9831.jpg"
      }
     }
    ]
@@ -2453,7 +2457,11 @@
      "img": {
       "q": "Hatfield clan 1897",
       "cap": "Клан Хэтфилдов, 1897.",
-      "credit": "Wikimedia Commons · public domain"
+      "credit": "Wikimedia Commons · public domain",
+      "file": "HatfieldClan.jpg",
+      "license": "Public domain",
+      "full": "img/w/full/3694cb102860.jpg",
+      "src": "img/w/3694cb102860.jpg"
      }
     }
    ]
