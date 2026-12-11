@@ -3417,7 +3417,10 @@
       "q": "Russell Lee Sallisaw Sequoyah County Oklahoma 1939",
       "cap": "Бельё батраков сохнет на старой изгороди, на переднем плане сломанный плуг. К северу от Саллисо, 1939.",
       "credit": "Рассел Ли, 1939 · FSA, Библиотека Конгресса · public domain",
-      "file": "Clothes of white agricultural day laborers drying on old fence with broken plow in foreground, north of Sallisaw, Sequoyah County, Oklahoma LCCN2017740270.tif"
+      "file": "Clothes of white agricultural day laborers drying on old fence with broken plow in foreground, north of Sallisaw, Sequoyah County, Oklahoma LCCN2017740270.tif",
+      "license": "Public domain",
+      "full": "img/w/full/08956d8e220d.jpg",
+      "src": "img/w/08956d8e220d.jpg"
      }
     }
    ]
@@ -3556,7 +3559,10 @@
       "q": "Hudson 1921",
       "cap": "«Гудзон Супер-Сикс», 1921 (открытый кузов).",
       "credit": "Wikimedia Commons",
-      "file": "1921 Hudson Phaeton AACA Iowa 2012 fr.jpg"
+      "file": "1921 Hudson Phaeton AACA Iowa 2012 fr.jpg",
+      "license": "CC0",
+      "full": "img/w/full/a9d171135680.jpg",
+      "src": "img/w/a9d171135680.jpg"
      }
     },
     {
@@ -3582,7 +3588,11 @@
      "img": {
       "q": "Sears Roebuck catalog",
       "cap": "Каталог «Сирз Роубак».",
-      "credit": "Wikimedia Commons · public domain"
+      "credit": "Wikimedia Commons · public domain",
+      "file": "Sears Roebuck and Company Catalog.jpg",
+      "license": "CC BY-SA 3.0",
+      "full": "img/w/full/695fbf4a8e80.jpg",
+      "src": "img/w/695fbf4a8e80.jpg"
      }
     },
     {
@@ -3595,7 +3605,11 @@
      "img": {
       "q": "hairwork watch chain",
       "cap": "Цепочка для часов, сплетённая из волос, XIX век.",
-      "credit": "Wikimedia Commons"
+      "credit": "Wikimedia Commons",
+      "file": "Watch chain hairwork.jpg",
+      "license": "CC BY-SA 4.0",
+      "full": "img/w/full/1182d89c2c23.jpg",
+      "src": "img/w/1182d89c2c23.jpg"
      }
     }
    ]
