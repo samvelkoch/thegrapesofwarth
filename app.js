@@ -233,6 +233,9 @@
       Array.prototype.forEach.call(ol.children,function(li){ li.classList.toggle('on',li.dataset.n===String(n)); }); }
     ol.addEventListener('click',function(e){ var li=e.target.closest('li'); if(li&&!e.target.closest('a')) hl(li.dataset.n); });
     ol.addEventListener('keydown',function(e){ var li=e.target.closest('li'); if(li&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); hl(li.dataset.n); } });
+    // прячем на SVG точки, которых нет в списке (режим «мой прогресс»): кружок и подпись сразу за ним
+    box.addEventListener('svgready',function(){ var vis={}; M.points.forEach(function(p){ vis[p.n]=1; });
+      Array.prototype.forEach.call(box.querySelectorAll('.map-pin'),function(g){ if(vis[g.dataset.n]) return; g.style.display='none'; var t=g.nextElementSibling; if(t&&t.tagName.toLowerCase()==='text') t.style.display='none'; }); });
     box.addEventListener('click',function(e){ var g=e.target.closest&&e.target.closest('.map-pin'); if(!g) return; hl(g.dataset.n); var li=ol.querySelector('li[data-n="'+g.dataset.n+'"]'); if(li&&li.scrollIntoView) li.scrollIntoView({block:'nearest',behavior:'smooth'}); });
     var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){ if(es[0].isIntersecting){ io.disconnect(); loadSvg(M.svg,box); } },{rootMargin:'300px'}):null;
     if(io) io.observe(box); else loadSvg(M.svg,box);
