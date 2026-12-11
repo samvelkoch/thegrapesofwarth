@@ -3415,12 +3415,9 @@
      "novel": "Сюда дядя Джон везёт продавать скарб, здесь на молении буянил дед (гл. 8). Скупщик даёт восемнадцать долларов (гл. 10).",
      "img": {
       "q": "Russell Lee Sallisaw Sequoyah County Oklahoma 1939",
-      "cap": "Округ Секвойя, Оклахома, 1939.",
+      "cap": "Бельё батраков сохнет на старой изгороди, на переднем плане сломанный плуг. К северу от Саллисо, 1939.",
       "credit": "Рассел Ли, 1939 · FSA, Библиотека Конгресса · public domain",
-      "file": "Clothes of white agricultural day laborer's family drying on the fence, north of Sallisaw, Sequoyah County, Oklahoma LCCN2017740269.tif",
-      "license": "Public domain",
-      "full": "img/w/full/5f00cd638688.jpg",
-      "src": "img/w/5f00cd638688.jpg"
+      "file": "Clothes of white agricultural day laborers drying on old fence with broken plow in foreground, north of Sallisaw, Sequoyah County, Oklahoma LCCN2017740270.tif"
      }
     }
    ]
@@ -3540,8 +3537,8 @@
      "novel": "Мать: «Я знала Боя Флойда. Я знала его мать». «Затравили мальчишку собаками и убили» (гл. 8).",
      "img": {
       "q": "Pretty Boy Floyd mugshot",
-      "cap": "Чарльз «Красавчик» Флойд.",
-      "credit": "Wikimedia Commons · public domain",
+      "cap": "Чарльз «Красавчик» Флойд, снимок ФБР.",
+      "credit": "ФБР · public domain",
       "file": "Pretty Boy Floyd FBI.jpg",
       "license": "Public domain",
       "full": "img/w/full/35fd91a73236.jpg",
@@ -3556,13 +3553,10 @@
      "text": "Машины детройтской фирмы Hudson. Шестицилиндровый «Супер-Сикс» выпускали с 1916 года. В 1930-х подержанные седаны превращали в грузовички: срезали заднюю часть кузова и ставили деревянные борта.",
      "novel": "«Шестицилиндровый легковой «гудзон», верх у него… розняли на две части вручную, стамеской» (гл. 8).",
      "img": {
-      "q": "Hudson Super Six 1920s sedan",
-      "cap": "«Гудзон Супер-Сикс», 1920-е.",
+      "q": "Hudson 1921",
+      "cap": "«Гудзон Супер-Сикс», 1921 (открытый кузов).",
       "credit": "Wikimedia Commons",
-      "file": "PACKARD 120 CONVERTIBLE COUPE (1939) (50072477626).jpg",
-      "license": "CC BY 2.0",
-      "full": "img/w/full/db8d09f5417b.jpg",
-      "src": "img/w/db8d09f5417b.jpg"
+      "file": "1921 Hudson Phaeton AACA Iowa 2012 fr.jpg"
      }
     },
     {
@@ -3573,8 +3567,8 @@
      "text": "Уезжая, арендаторы продавали инвентарь, скот и мебель с аукциона или скупщикам. Лошади и упряжь в век тракторов стоили гроши.",
      "novel": "Пара гнедых за десять долларов (гл. 9). Джоуды выручают восемнадцать долларов за всё (гл. 10).",
      "img": {
-      "q": "farm auction sale 1930s FSA Russell Lee",
-      "cap": "Распродажа фермы с аукциона, конец 1930-х.",
+      "q": "Russell Lee auction farm sale 1936",
+      "cap": "Распродажа фермы с аукциона, 1930-е.",
       "credit": "FSA, Библиотека Конгресса · public domain"
      }
     },
@@ -3586,7 +3580,7 @@
      "text": "Каталог почтовых заказов Sears, Roebuck and Co. — главный магазин сельской Америки. По нему выписывали плуги, упряжь, одежду, даже дома.",
      "novel": "«За плуг было заплачено восемнадцать долларов плюс перевозка, — выслано по прейскуранту «Сирз Роубак»» (гл. 9).",
      "img": {
-      "q": "Sears Roebuck catalogue 1908 cover",
+      "q": "Sears Roebuck catalog",
       "cap": "Каталог «Сирз Роубак».",
       "credit": "Wikimedia Commons · public domain"
      }
@@ -3599,7 +3593,7 @@
      "text": "Цепочки, броши и кольца, сплетённые из человеческих волос, — обычай XIX века. Часто их делали на память об умершем.",
      "novel": "В коробке матери «сплетенная из волос цепочка для часов с золотым кантом» (гл. 10).",
      "img": {
-      "q": "Victorian hair work watch chain",
+      "q": "hairwork watch chain",
       "cap": "Цепочка для часов, сплетённая из волос, XIX век.",
       "credit": "Wikimedia Commons"
      }
@@ -3763,12 +3757,7 @@
      "kind": "fact",
      "ch": "10",
      "text": "Роман Гарольда Белла Райта, один из главных бестселлеров начала века: орошение пустыни Империал-Вэлли в Калифорнии. В переводе — «Победа Барбары Борт».",
-     "novel": "Том: «Я как прочел книжку «Победа Барбары Борт», так у меня священное писание из головы вышибло» (гл. 10).",
-     "img": {
-      "q": "The Winning of Barbara Worth 1911 Harold Bell Wright",
-      "cap": "«Победа Барбары Ворт», 1911.",
-      "credit": "Wikimedia Commons · public domain"
-     }
+     "novel": "Том: «Я как прочел книжку «Победа Барбары Борт», так у меня священное писание из головы вышибло» (гл. 10)."
     }
    ]
   }
