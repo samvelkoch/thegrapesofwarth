@@ -34,3 +34,24 @@ const [gx, gy] = P([-96.6, 33.65]); b += `<text class="map-water" x="${r1(gx)}" 
 M.points.forEach(p => { const [x, y] = P(p.ll); b += pin(x, y, p.n) + label(x, y, p.name, p.lab, 'map-name'); });
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(M.title)}">${b}</svg>\n`;
 fs.writeFileSync(new URL('img/map-ok.svg', ROOT), svg); console.log('map-ok.svg', (svg.length / 1024).toFixed(1) + ' KB');
+
+// Карта 2: шоссе № 66 (гл. 12). Пунктир по точкам маршрута, подписи сверху/снизу через одну.
+{
+  const R = D.maps.find(m => m.id === 'r66');
+  if (R) {
+    const W2 = 900, H2 = 460;
+    const fr = { type: 'Feature', geometry: { type: 'MultiPoint', coordinates: [[-120.4, 37.6], [-92.6, 37.6], [-120.4, 32.4], [-92.6, 32.4]] } };
+    const pr = geoAlbers().rotate([107, 0]).fitExtent([[10, 10], [W2 - 10, H2 - 10]], fr); pr.clipExtent([[0, 0], [W2, H2]]);
+    const pa = geoPath(pr);
+    let s = `<rect class="map-sea" width="${W2}" height="${H2}"/>`;
+    s += `<path class="map-land" d="${slim(pa(states))}"/>`;
+    s += `<path class="map-border" d="${slim(pa(mesh(us, us.objects.states, (a, c) => a !== c)))}"/>`;
+    [['АРКАНЗАС', -93.0, 36.2], ['ОКЛАХОМА', -97.0, 36.4], ['ТЕХАС', -100.2, 33.0], ['НЬЮ-МЕКСИКО', -106.0, 33.0], ['АРИЗОНА', -111.7, 33.0], ['КАЛИФОРНИЯ', -116.6, 33.0], ['НЕВАДА', -116.3, 37.4]].forEach(([t, lo, la, a]) => {
+      const [x, y] = pr([lo, la]); s += `<text class="map-range" x="${r1(x)}" y="${r1(y)}" text-anchor="${a || 'middle'}">${t}</text>`; });
+    const pts = R.points.map(p => pr(p.ll));
+    s += `<path class="map-route" d="M${pts.map(([x, y]) => r1(x) + ',' + r1(y)).join('L')}"/>`;
+    R.points.forEach((p, i) => { const [x, y] = pts[i]; s += pin(x, y, p.n) + label(x, y, p.name, p.lab, 'map-name'); });
+    const svg2 = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W2} ${H2}" role="img" aria-label="${esc(R.title)}">${s}</svg>\n`;
+    fs.writeFileSync(new URL('img/map-66.svg', ROOT), svg2); console.log('map-66.svg', (svg2.length / 1024).toFixed(1) + ' KB');
+  }
+}
