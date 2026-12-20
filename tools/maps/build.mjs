@@ -55,3 +55,26 @@ fs.writeFileSync(new URL('img/map-ok.svg', ROOT), svg); console.log('map-ok.svg'
     fs.writeFileSync(new URL('img/map-66.svg', ROOT), svg2); console.log('map-66.svg', (svg2.length / 1024).toFixed(1) + ' KB');
   }
 }
+
+// Карта 3: Калифорния (гл. 18–30). Пунктир — путь Джоудов; точки без маршрута (route:false) только пины.
+{
+  const C = D.maps.find(m => m.id === 'ca');
+  if (C) {
+    const W3 = 900, H3 = 470;
+    const fr = { type: 'Feature', geometry: { type: 'MultiPoint', coordinates: [[-120.1, 36.6], [-114.1, 36.6], [-120.1, 34.45], [-114.1, 34.45]] } };
+    const pr = geoAlbers().rotate([117.5, 0]).fitExtent([[10, 10], [W3 - 10, H3 - 10]], fr); pr.clipExtent([[0, 0], [W3, H3]]);
+    const pa = geoPath(pr);
+    let s = `<rect class="map-sea" width="${W3}" height="${H3}"/>`;
+    s += `<path class="map-land" d="${slim(pa(states))}"/>`;
+    const CA = states.features.find(f => f.id === '06');
+    s += `<path class="map-land map-hl" d="${slim(pa(CA))}" style="fill:var(--surface);stroke:var(--ink);stroke-width:1.6"/>`;
+    s += `<path class="map-border" d="${slim(pa(mesh(us, us.objects.states, (a, c) => a !== c)))}"/>`;
+    [['КАЛИФОРНИЯ', -117.9, 36.0], ['НЕВАДА', -115.4, 36.3], ['АРИЗОНА', -114.35, 34.65], ['ПУСТЫНЯ МОХАВЕ', -116.2, 35.4], ['ДОЛИНА САН-ХОАКИН', -119.0, 36.5]].forEach(([t, lo, la]) => {
+      const [x, y] = pr([lo, la]); s += `<text class="map-range" x="${r1(x)}" y="${r1(y)}" text-anchor="middle">${t}</text>`; });
+    const rp = C.points.filter(p => p.route !== false).map(p => pr(p.ll));
+    s += `<path class="map-route" d="M${rp.map(([x, y]) => r1(x) + ',' + r1(y)).join('L')}"/>`;
+    C.points.forEach(p => { const [x, y] = pr(p.ll); s += pin(x, y, p.n) + label(x, y, p.name, p.lab, 'map-name'); });
+    const svg3 = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W3} ${H3}" role="img" aria-label="${esc(C.title)}">${s}</svg>\n`;
+    fs.writeFileSync(new URL('img/map-ca.svg', ROOT), svg3); console.log('map-ca.svg', (svg3.length / 1024).toFixed(1) + ' KB');
+  }
+}
